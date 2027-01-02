@@ -1,0 +1,40 @@
+name: Bootstrap P2C import
+
+# Temporary workflow: replaces the repository working tree with the uploaded
+# P2C snapshot, then removes itself and the zip. Manual dispatch only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unpack P2C snapshot
+        run: |
+          set -e
+          unzip -o dadao-changsheng-p2c.zip -d .
+          rm -f dadao-changsheng-p2c.zip
+          rm -f .github/workflows/bootstrap-p2c.yml
+          rm -f src/ui/components/P2WorldMap.tsx src/ui/styles/p2-map.css
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -80
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "P2C 浅色改版：10境渡劫终局、原创玄舆图与新结算 [skip ci]"
+            git push origin main
+          fi

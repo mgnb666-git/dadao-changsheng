@@ -1,7 +1,12 @@
 import { useSession } from '../../app/session';
 import { activeEvents, P2A_REGION_BY_ID, P2A_SUBLOCATION_BY_ID } from '../../engine/p2a';
+import { Icon } from './common';
 
-/** P2A playable-layer summary shown on Home. P1 home content stays untouched. */
+/**
+ * P2C home "天下事" strip. Keeps the P2A location/event information and the
+ * `p2-home-*` test hooks, but collapses the old multi-card summary into the
+ * single-line event strip from the approved mock.
+ */
 export function P2HomeStrip() {
   const world = useSession((s) => s.world);
   const navigate = useSession((s) => s.navigate);
@@ -12,36 +17,27 @@ export function P2HomeStrip() {
   if (!sub || !region) return null;
   const events = activeEvents(state);
   const nearby = events.filter((event) => event.regionId === region.id);
+  const lead = nearby[0];
+  const remaining = lead ? Math.max(0, lead.endDay - world.clock.absoluteDay) : 0;
   return (
-    <section className="card p2-home-strip" data-testid="p2-home-strip" aria-label="P2A 天下近况">
-      <div className="p2-home-strip-top">
-        <div>
-          <p className="p2-kicker">P2A · 世界一角</p>
-          <h2 className="p2-home-location" data-testid="p2-home-location">
+    <section className="event-strip p2-home-strip" data-testid="p2-home-strip" aria-label="玄洲近况">
+      <span className="event-mark" aria-hidden="true">
+        <Icon name={lead ? 'sparkle' : 'leaf'} size={14} />
+      </span>
+      <div className="event-text">
+        <b>{lead ? lead.title : `${region.name} · ${sub.name}`}</b>
+        <span>
+          <span className="p2-home-location" data-testid="p2-home-location">
             {region.name} · {sub.name}
-          </h2>
-          <p className="p2-muted">
-            灵气 {region.qiLevel} 级（×{region.qiMult.toFixed(2)}） · 危险 {region.danger} 级 · 势力：{region.control}
-          </p>
-        </div>
+          </span>
+          {lead
+            ? ` · 余 ${remaining} 日${nearby.length > 1 ? ` · 等 ${nearby.length} 桩` : ''}`
+            : ' · 此地暂无天下事'}
+        </span>
       </div>
-      {nearby.length > 0 && (
-        <p className="p2-home-event">
-          <span className="p2-tag p2-tag--event">此地正有天下事</span>
-          {nearby.map((event) => `${event.title}（余 ${Math.max(0, event.endDay - world.clock.absoluteDay)} 日）`).join('；')}
-        </p>
-      )}
-      <div className="p2-actions p2-home-actions">
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => navigate('map')} data-testid="p2-home-map">
-          展开舆图
-        </button>
-        <button type="button" className="btn btn-quiet btn-sm" onClick={() => navigate('worldlog')} data-testid="p2-home-worldlog">
-          天下纪事{events.length > 0 ? ` · ${events.length}` : ''}
-        </button>
-        <button type="button" className="btn btn-quiet btn-sm" onClick={() => navigate('npcs')} data-testid="p2-home-npcs">
-          江湖众生
-        </button>
-      </div>
+      <button type="button" className="event-go" onClick={() => navigate('map')} data-testid="p2-home-map">
+        去舆图 <Icon name="arrowRight" size={12} />
+      </button>
     </section>
   );
 }

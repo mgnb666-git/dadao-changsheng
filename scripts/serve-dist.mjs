@@ -16,6 +16,8 @@ const mime = {
   '.svg': 'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.webmanifest': 'application/manifest+json',
 };
 

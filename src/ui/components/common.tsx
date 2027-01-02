@@ -265,6 +265,7 @@ interface ModalProps {
   icon?: IconName;
   testId?: string;
   closeLabel?: string;
+  panelClassName?: string;
 }
 
 export function Modal({
@@ -278,6 +279,7 @@ export function Modal({
   icon,
   testId,
   closeLabel = '关闭',
+  panelClassName,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -349,7 +351,7 @@ export function Modal({
     >
       <div
         ref={panelRef}
-        className={`modal-panel modal-panel--${size} modal-panel--${tone}`}
+      className={`modal-panel modal-panel--${size} modal-panel--${tone}${panelClassName ? ` ${panelClassName}` : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

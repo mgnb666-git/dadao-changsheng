@@ -35,6 +35,7 @@ function nextTarget(character: Character): {
   targetStageIndex: number;
   baseChance: number;
   hasTarget: boolean;
+  isFinalTrial: boolean;
 } {
   const realm = getRealmFor(character);
   const stageIndex = character.realm.stageIndex;
@@ -45,6 +46,17 @@ function nextTarget(character: Character): {
       targetStageIndex: stageIndex + 1,
       baseChance: 85,
       hasTarget: true,
+      isFinalTrial: false,
+    };
+  }
+  if (realm.id === 'tribulation') {
+    return {
+      isMajor: true,
+      targetRealmId: 'tribulation',
+      targetStageIndex: stageIndex,
+      baseChance: realm.majorBreakthroughBase ?? 20,
+      hasTarget: true,
+      isFinalTrial: true,
     };
   }
   const nextRealm = nextRealmId(realm.id);
@@ -55,6 +67,7 @@ function nextTarget(character: Character): {
       targetStageIndex: stageIndex,
       baseChance: 0,
       hasTarget: false,
+      isFinalTrial: false,
     };
   }
   return {
@@ -63,6 +76,7 @@ function nextTarget(character: Character): {
     targetStageIndex: 0,
     baseChance: realm.majorBreakthroughBase,
     hasTarget: true,
+    isFinalTrial: false,
   };
 }
 
@@ -73,7 +87,7 @@ function canUseFoundationPill(character: Character, isMajor: boolean, targetReal
 export function computeBreakthroughChance(
   character: Character,
   options: BreakthroughOptions = {},
-): { chance: number; breakdown: { label: string; value: number }[]; isMajor: boolean; hasTarget: boolean; targetRealmId: RealmId; targetStageIndex: number; baseChance: number } {
+): { chance: number; breakdown: { label: string; value: number }[]; isMajor: boolean; hasTarget: boolean; targetRealmId: RealmId; targetStageIndex: number; baseChance: number; isFinalTrial: boolean } {
   const target = nextTarget(character);
   if (!target.hasTarget) {
     return { chance: 0, breakdown: [], ...target };
@@ -122,7 +136,7 @@ export function analyzeBreakthrough(state: WorldState, character: Character, opt
   const target = nextTarget(character);
   const qiCost = target.isMajor ? Math.ceil(getMaxQi(character) * 0.25) : Math.ceil(getMaxQi(character) * 0.1);
   const reasons: string[] = [];
-  if (!target.hasTarget) reasons.push('大罗已是此世修行之巅，前路只余合道。');
+  if (!target.hasTarget) reasons.push('前路已尽，暂无可破之境。');
   const req = getStageRequirement(character);
   if (character.realm.cultivation < req - 1e-9) reasons.push('修为尚未圆满');
   if (character.heartDemon >= 100) reasons.push('心魔满盈，已入魔障，无法破境');
@@ -153,6 +167,7 @@ export function analyzeBreakthrough(state: WorldState, character: Character, opt
     canUseFoundationPill: canUseFoundationPill(character, target.isMajor, target.targetRealmId),
     foundationPillOwned: owned,
     minor: !target.isMajor,
+    isFinalTrial: target.isFinalTrial,
   };
 }
 
@@ -220,6 +235,7 @@ export interface BreakthroughResult {
   body: string;
   hpZero: boolean;
   death: boolean;
+  ascension: boolean;
   oldRealmLabel: string;
   newRealmLabel: string;
 }
@@ -243,8 +259,22 @@ export function resolveBreakthrough(
   let body = '';
   let hpZero = false;
   let death = false;
+  let ascension = false;
 
   if (success) {
+    if (calc.isFinalTrial) {
+      ascension = true;
+      title = '渡劫成功';
+      newRealmLabel = oldRealmLabel;
+      body = '九重雷云散尽，天门自云海深处开启。\n\n你渡过最后一劫，大道得成；此世行至终章。';
+      appendHistory(state, {
+        kind: 'breakthrough',
+        importance: 5,
+        title: `${character.name}渡劫功成`,
+        body,
+      });
+      return { success: true, title, body, hpZero, death, ascension, oldRealmLabel, newRealmLabel };
+    }
     if (!calc.isMajor) {
       character.realm.stageIndex = calc.targetStageIndex;
       character.realm.cultivation = 0;
@@ -276,13 +306,13 @@ export function resolveBreakthrough(
       title: `${character.name}破境：${newRealmLabel}`,
       body,
     });
-    return { success: true, title, body, hpZero, death, oldRealmLabel, newRealmLabel };
+    return { success: true, title, body, hpZero, death, ascension, oldRealmLabel, newRealmLabel };
   }
 
   // Failure resolution.
   const gap = roll - calc.chance;
   const req = getStageRequirement(character);
-  title = '破境未成';
+  title = calc.isFinalTrial ? '渡劫未成' : '破境未成';
   const damageMult = failureDamageMultiplier(character);
 
   if (!calc.isMajor) {
@@ -306,7 +336,7 @@ export function resolveBreakthrough(
       title: `${character.name}破境未成：${oldRealmLabel}`,
       body,
     });
-    return { success: false, title, body, hpZero, death, oldRealmLabel, newRealmLabel };
+    return { success: false, title, body, hpZero, death, ascension, oldRealmLabel, newRealmLabel };
   }
 
   // Major-realm failure: tier by risk factors, then weighted outcome table.
@@ -385,14 +415,18 @@ export function resolveBreakthrough(
       break;
   }
 
-  body = `破境关头，灵力如脱缰之马。你竭力收束，却仍被反噬。\n\n${lines.join('\n')}`;
+  body = `${calc.isFinalTrial ? '最后一道天雷落下，你竭力护住灵台，却仍被反噬。' : '破境关头，灵力如脱缰之马。你竭力收束，却仍被反噬。'}\n\n${lines.join('\n')}`;
   appendHistory(state, {
     kind: death ? 'death' : 'breakthrough',
     importance: death ? 5 : 4,
-    title: death ? `${character.name}陨落：突破失败` : `${character.name}破境未成：${oldRealmLabel}`,
+    title: death
+      ? `${character.name}陨落：突破失败`
+      : calc.isFinalTrial
+        ? `${character.name}渡劫未成：${oldRealmLabel}`
+        : `${character.name}破境未成：${oldRealmLabel}`,
     body,
   });
-  return { success: false, title, body, hpZero, death, oldRealmLabel, newRealmLabel };
+  return { success: false, title, body, hpZero, death, ascension, oldRealmLabel, newRealmLabel };
 }
 
 export { canUseFoundationPill, nextTarget };

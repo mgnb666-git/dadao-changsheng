@@ -26,7 +26,7 @@ const logo = await page.locator('.title-logo').innerText();
 await page.getByTestId('new-game').first().click();
 await page.waitForTimeout(350);
 const hasName = await page.getByTestId('name-input').isVisible();
-if (title !== '大道长生' || !logo.includes('大道') || !hasName) {
+if (!title.includes('大道长生') || !logo.includes('大道') || !hasName) {
   throw new Error(`Sub-path app did not render correctly: title=${title} logo=${logo} hasName=${hasName}`);
 }
 if (failures.length || consoleErrors.length) {

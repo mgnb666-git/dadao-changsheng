@@ -171,12 +171,7 @@ export type RealmId =
   | 'void_refining'
   | 'body_integration'
   | 'mahayana'
-  | 'tribulation'
-  | 'true_immortal'
-  | 'mystic_immortal'
-  | 'golden_immortal'
-  | 'taiyi'
-  | 'daluo';
+  | 'tribulation';
 
 export type ActionKind =
   | 'meditate'
@@ -576,7 +571,7 @@ export interface PendingDecision {
 }
 
 export interface EndingState {
-  causeId: 'lifespan' | 'hp_zero' | 'breakthrough_death';
+  causeId: 'lifespan' | 'hp_zero' | 'breakthrough_death' | 'ascension';
   title: string;
   description: string;
   day: number;
@@ -700,6 +695,8 @@ export interface BreakthroughInfo {
   canUseFoundationPill: boolean;
   foundationPillOwned: number;
   minor?: boolean;
+  /** 渡劫·圆满 → 渡劫飞升：成功即进入正向终局。 */
+  isFinalTrial?: boolean;
 }
 
 export interface StatBreakdown {

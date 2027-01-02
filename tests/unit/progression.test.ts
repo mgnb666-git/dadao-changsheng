@@ -74,7 +74,7 @@ function daysToFillRealm(ratePerDay: number, reqs: number[]): number {
 }
 
 describe('P0 baseline pacing (only 打坐, no pills/闭关/events)', () => {
-  it('凡人 ~1400 days to 炼气 and 炼气 ~2431 days to 筑基; target ages 22 / 29 / 43', () => {
+  it('凡人 ~1400 days to 炼气, 炼气 ~774 days to 筑基, 筑基 ~4022 days; target ages 22 / 24 / 35', () => {
     const world = makeWorld(baselineInput(), 'pace');
     const player = getPlayer(world);
     const mortalRate = getCultivationRate(player, 'meditate');
@@ -93,18 +93,18 @@ describe('P0 baseline pacing (only 打坐, no pills/闭关/events)', () => {
     player.realm.cultivation = 0;
     const qiRate = getCultivationRate(player, 'meditate');
     expect(qiRate).toBeCloseTo(10.08, 6);
-    const qiReqs = Array.from({ length: 9 }, (_, index) => {
+    const qiReqs = Array.from({ length: 3 }, (_, index) => {
       const p = structuredClone(player);
       p.realm.stageIndex = index;
       return getStageRequirement(p);
     });
     const qiDays = daysToFillRealm(qiRate, qiReqs);
-    expect(qiDays).toBe(2431);
+    expect(qiDays).toBe(774);
 
     player.realm.realmId = 'foundation';
     player.realm.stageIndex = 0;
     const foundationRate = getCultivationRate(player, 'meditate');
-    const foundationReqs = Array.from({ length: 4 }, (_, index) => {
+    const foundationReqs = Array.from({ length: 3 }, (_, index) => {
       const p = structuredClone(player);
       p.realm.stageIndex = index;
       return getStageRequirement(p);
@@ -114,8 +114,8 @@ describe('P0 baseline pacing (only 打坐, no pills/闭关/events)', () => {
     const ageFoundation = ageQi + qiDays / 360;
     const ageGolden = ageFoundation + foundationDays / 360;
     expect(Math.round(ageQi)).toBe(22);
-    expect(Math.round(ageFoundation)).toBe(29);
-    expect(Math.round(ageGolden)).toBe(43);
+    expect(Math.round(ageFoundation)).toBe(24);
+    expect(Math.round(ageGolden)).toBe(35);
   });
 });
 

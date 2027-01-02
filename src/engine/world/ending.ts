@@ -23,6 +23,10 @@ export function setEnding(state: WorldState, causeId: EndingCause): EndingState 
       title: '道消身陨',
       description: '破境关头，灵台崩裂。大道无情，此身化作一捧劫灰，只在天地间留下一声余响。',
     },
+    ascension: {
+      title: '大道得成',
+      description: '九重雷云散尽，天门自云海深处开启。你回望来路，青石村的炊烟仍在人间；大道长生，自此有了答案。',
+    },
   };
   const text = labels[causeId];
   const ending: EndingState = {
@@ -39,7 +43,7 @@ export function setEnding(state: WorldState, causeId: EndingCause): EndingState 
   state.pendingDecision = null;
   state.pendingQueue = [];
   appendHistory(state, {
-    kind: 'death',
+    kind: causeId === 'ascension' ? 'milestone' : 'death',
     importance: 5,
     title: `${character.name} · ${ending.title}`,
     body: `${ending.description}\n享年 ${ending.age} 岁，止于${ending.realmLabel}·${ending.stageLabel}。`,

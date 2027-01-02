@@ -1,4 +1,4 @@
-import type { EventDef, ItemDef, RealmDef, RootTypeDef } from '../engine/types';
+﻿import type { EventDef, ItemDef, RealmDef, RootTypeDef } from '../engine/types';
 import { ATTRIBUTE_KEYS, ELEMENT_KEYS, RESISTANCE_KEYS, SPECIAL_ELEMENT_KEYS } from '../engine/types';
 import { EVENT_BY_ID, EVENTS } from './events';
 import { ITEM_BY_ID, ITEMS } from './items';
@@ -82,9 +82,9 @@ for (const attr of ATTRIBUTE_KEYS) {
 export function validateContent(): ContentIssue[] {
   const issues: ContentIssue[] = [];
 
-  if (REALMS.length !== 15) issues.push({ area: 'realms', message: `应为 15 大境，实际 ${REALMS.length}` });
-  if (TOTAL_MINOR_STAGES !== 63) {
-    issues.push({ area: 'realms', message: `应为 63 小境，实际 ${TOTAL_MINOR_STAGES}` });
+  if (REALMS.length !== 10) issues.push({ area: 'realms', message: `应为 10 大境，实际 ${REALMS.length}` });
+  if (TOTAL_MINOR_STAGES !== 30) {
+    issues.push({ area: 'realms', message: `应为 30 小境，实际 ${TOTAL_MINOR_STAGES}` });
   }
   for (const realm of REALMS) validateRealm(realm, issues);
 

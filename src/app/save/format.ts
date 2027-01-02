@@ -221,11 +221,36 @@ function findDangerousKey(value: unknown, path = '$'): string | null {
   return null;
 }
 
+/** P2C removed the immortal/sage tiers. Old high-realm saves collapse to
+ * 渡劫·圆满 so they can still be loaded and attempt the final tribulation. */
+const LEGACY_HIGH_REALMS = new Set([
+  'true_immortal',
+  'mystic_immortal',
+  'golden_immortal',
+  'taiyi',
+  'daluo',
+]);
+
+function normalizeLegacyRealms(world: Record<string, unknown>): void {
+  const characters = world.characters;
+  if (!Array.isArray(characters)) return;
+  for (const character of characters) {
+    if (!isRecord(character) || !isRecord(character.realm)) continue;
+    const realm = character.realm;
+    if (typeof realm.realmId !== 'string' || !LEGACY_HIGH_REALMS.has(realm.realmId)) continue;
+    realm.realmId = 'tribulation';
+    realm.stageIndex = 2;
+    realm.cultivation = 0;
+  }
+}
+
 /** Structural validation for a loaded/imported world. It is intentionally strict about
  * required P1 fields, without running any code from the save. */
 export function validateWorldState(world: unknown): { ok: true; world: WorldState } | { ok: false; error: string } {
   if (!isRecord(world)) return { ok: false, error: '存档缺少世界数据。' };
   if (world.schemaVersion !== SCHEMA_VERSION) return { ok: false, error: '世界数据结构版本不匹配。' };
+  // Normalize only after basic shape is known; checksum was checked by the caller.
+  normalizeLegacyRealms(world as Record<string, unknown>);
   if (typeof world.seed !== 'string' || !world.seed) return { ok: false, error: '世界缺少种子。' };
   if (!Array.isArray(world.characters) || world.characters.length === 0) return { ok: false, error: '世界缺少角色。' };
   if (typeof world.playerId !== 'string') return { ok: false, error: '世界缺少玩家标识。' };

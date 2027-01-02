@@ -33,14 +33,27 @@ describe('P0 content freeze consistency', () => {
     expect(validateContent()).toEqual([]);
   });
 
-  it('freezes 15 realms and 63 minor stages', () => {
-    expect(REALMS).toHaveLength(15);
-    expect(TOTAL_MINOR_STAGES).toBe(63);
+  it('freezes 10 realms and 30 minor stages (ending at 渡劫)', () => {
+    expect(REALMS).toHaveLength(10);
+    expect(TOTAL_MINOR_STAGES).toBe(30);
     const qi = REALMS.find((r) => r.id === 'qi_refining')!;
-    expect(qi.stages).toHaveLength(9);
-    expect(qi.stageFactors).toEqual([1.0, 1.25, 1.55, 1.9, 2.35, 2.9, 3.6, 4.45, 5.5]);
+    expect(qi.stages).toHaveLength(3);
+    expect(qi.stages).toEqual(['初期', '中期', '圆满']);
+    expect(REALMS.map((r) => r.id)).toEqual([
+      'mortal',
+      'qi_refining',
+      'foundation',
+      'golden_core',
+      'nascent_soul',
+      'spirit_transformation',
+      'void_refining',
+      'body_integration',
+      'mahayana',
+      'tribulation',
+    ]);
     expect(REALMS[0].lifespanYears).toBe(80);
-    expect(REALMS[14].lifespanYears).toBe(40000);
+    expect(REALMS[9].lifespanYears).toBe(5200);
+    expect(REALMS[9].stages).toHaveLength(3);
   });
 
   it('freezes all creation content counts and weights', () => {

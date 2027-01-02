@@ -1,4 +1,4 @@
-import { ITEM_BY_ID } from '../../content';
+﻿import { ITEM_BY_ID } from '../../content';
 import type {
   ActionKind,
   ActionPlan,
@@ -236,7 +236,7 @@ function startBreakthrough(state: WorldState, character: Character, cmd: Extract
   state.currentAction = {
     id: nextId(state, 'act'),
     kind: 'breakthrough',
-    label: info.isMajor ? '大境突破' : '小境突破',
+    label: info.isFinalTrial ? '渡劫飞升' : info.isMajor ? '大境突破' : '小境突破',
     totalDays: duration,
     elapsedDays: 0,
     startedDay: state.clock.absoluteDay,
@@ -321,7 +321,10 @@ function tickDailyVitals(character: Character, kind: ActionKind): void {
   character.pillToxicity = Math.max(0, character.pillToxicity - 1);
 }
 
-function finishEnding(state: WorldState, cause: 'lifespan' | 'hp_zero' | 'breakthrough_death'): DispatchResult {
+function finishEnding(
+  state: WorldState,
+  cause: 'lifespan' | 'hp_zero' | 'breakthrough_death' | 'ascension',
+): DispatchResult {
   const ending = setEnding(state, cause);
   return result(false, ending.title, 'ending');
 }
@@ -434,6 +437,9 @@ export function advanceCurrentAction(state: WorldState): DispatchResult {
     };
     state.currentAction = null;
     const res = resolveBreakthrough(state, character, options);
+    if (res.ascension) {
+      return finishEnding(state, 'ascension');
+    }
     if (res.death || character.hp <= 0) {
       return finishEnding(state, res.death ? 'breakthrough_death' : 'hp_zero');
     }

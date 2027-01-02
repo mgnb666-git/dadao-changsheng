@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import {
   EVENT_BY_ID,
   analyzeBreakthrough,
@@ -125,9 +125,9 @@ describe('time, actions and vitals', () => {
       (seed) => {
         const w = makeWorld(baselineInput(), seed);
         w.characters[0].realm.cultivation = 1000; // 凡胎 req=1000? adjust below so full not reached
-        // Set to start of a fresh stage with plenty of headroom: use 炼气一层 (req=1000) would fill; instead use 炼气九层 (5500).
+        // Set to start of a fresh stage with plenty of headroom: use 炼气·圆满 (req=4450).
         w.characters[0].realm.realmId = 'qi_refining';
-        w.characters[0].realm.stageIndex = 8;
+        w.characters[0].realm.stageIndex = 2;
         w.characters[0].realm.cultivation = 0;
         w.characters[0].hp = getMaxHp(w.characters[0]);
         w.characters[0].qi = getMaxQi(w.characters[0]);
@@ -136,7 +136,7 @@ describe('time, actions and vitals', () => {
     );
     const p = getPlayer(state);
     expect(state.clock.absoluteDay).toBe(30);
-    // 炼气九层: base 12, qi .8, root 1.05 => 10.08 ×1.2 = 12.096 -> 12.1/day
+    // 炼气·圆满: base 12, qi .8, root 1.05 => 10.08 ×1.2 = 12.096 -> 12.1/day
     expect(p.realm.cultivation).toBeCloseTo(363, 5);
     expect(p.heartDemon).toBe(1);
     expect(p.heartDemonSources.some((s) => s.label === '久闭生妄')).toBe(true);
@@ -265,7 +265,7 @@ describe('breakthrough', () => {
   it('supports 筑基丹 (optional +20pp) and 强行冲关 only on major breakthroughs', () => {
     const state = makeWorld(makeStandardInput('sect_disciple', 'foundation-test', 0), 'bt-pill');
     const p = getPlayer(state);
-    p.realm.stageIndex = 8;
+    p.realm.stageIndex = 2;
     p.realm.cultivation = getStageRequirement(p);
     p.qi = getMaxQi(p);
     const base = analyzeBreakthrough(state, p);

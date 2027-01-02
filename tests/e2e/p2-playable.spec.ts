@@ -96,7 +96,7 @@ test.describe('P2A 「世界一角」 playable loop (390×844)', () => {
     await expect(page.getByTestId('p2-current-location')).toContainText('栖霞山低阶灵眼', { timeout: 10000 });
 
     // 天下纪事 → 点开事件详情 → 决断：古修洞府（可错过；只能领一次）。
-    await page.getByTestId('p2-map-worldlog').click();
+    await goHash(page, '#/worldlog');
     await expect(page.getByTestId('p2-worldlog-page')).toBeVisible();
     await openActiveEvent(page, 'evt_ancient_cave_1');
     await page.getByTestId('p2-event-choice-evt_ancient_cave_1-enter').click();
@@ -159,7 +159,7 @@ test.describe('P2A 「世界一角」 playable loop (390×844)', () => {
     await expect(page.getByTestId('p2-map-page').getByText(/第 \d+ 日/).first()).toBeVisible();
     await reloadAndResume(page);
     await expect(page.getByTestId('p2-current-location')).toContainText('大梁皇都 · 外城');
-    await page.getByTestId('p2-map-npcs').click();
+    await goHash(page, '#/npcs');
     await expect(page.getByTestId('p2-npc-page')).toBeVisible();
     await openNpc(page, 'xiao_jinghe');
     await expect(page.getByTestId('p2-talk-xiao_jinghe')).toBeEnabled();

@@ -1,14 +1,13 @@
 import type { RealmDef, RealmId } from '../engine/types';
 
-const STAGES_4 = ['初期', '中期', '后期', '圆满'];
-const FACTORS_4 = [1.0, 1.45, 2.1, 3.0];
-const STAGES_IMMORTAL = STAGES_4;
-const FACTORS_IMMORTAL = [1.0, 1.5, 2.25, 3.4];
+const STAGES_3 = ['初期', '中期', '圆满'];
+const FACTORS_3 = [1.0, 1.8, 3.0];
 const STANDARD_GROWTH = { genGu: 2, wuXing: 1, shenShi: 1, tiPo: 2, xinJing: 1 };
 
 /**
- * P0-frozen realm ladder. The first three realms are exercised by P1;
- * the rest are data-complete for later phases and for offline simulation.
+ * P2C realm ladder: ten major realms, three minor stages each (30 stages total).
+ * 渡劫 is the final realm; a successful final tribulation ends the life with
+ * the positive `ascension` ending. The former immortal/sage tiers are gone.
  */
 export const REALMS: RealmDef[] = [
   {
@@ -31,8 +30,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'qi_refining',
     name: '炼气',
-    stages: ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'],
-    stageFactors: [1.0, 1.25, 1.55, 1.9, 2.35, 2.9, 3.6, 4.45, 5.5],
+    stages: STAGES_3,
+    stageFactors: [1.0, 2.35, 4.45],
     lifespanYears: 120,
     xpUnit: 1000,
     dailyBase: 12,
@@ -48,8 +47,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'foundation',
     name: '筑基',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 200,
     xpUnit: 14000,
     dailyBase: 24,
@@ -65,8 +64,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'golden_core',
     name: '金丹',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 340,
     xpUnit: 52000,
     dailyBase: 48,
@@ -82,8 +81,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'nascent_soul',
     name: '元婴',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 560,
     xpUnit: 202000,
     dailyBase: 96,
@@ -99,8 +98,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'spirit_transformation',
     name: '化神',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 900,
     xpUnit: 704000,
     dailyBase: 190,
@@ -116,8 +115,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'void_refining',
     name: '炼虚',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 1400,
     xpUnit: 2663000,
     dailyBase: 380,
@@ -133,8 +132,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'body_integration',
     name: '合体',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 2200,
     xpUnit: 9437000,
     dailyBase: 760,
@@ -150,8 +149,8 @@ export const REALMS: RealmDef[] = [
   {
     id: 'mahayana',
     name: '大乘',
-    stages: STAGES_4,
-    stageFactors: FACTORS_4,
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 3400,
     xpUnit: 27395000,
     dailyBase: 1520,
@@ -167,103 +166,19 @@ export const REALMS: RealmDef[] = [
   {
     id: 'tribulation',
     name: '渡劫',
-    stages: ['一劫', '二劫', '三劫'],
-    stageFactors: [1.0, 1.8, 3.2],
+    stages: STAGES_3,
+    stageFactors: FACTORS_3,
     lifespanYears: 5200,
     xpUnit: 122572800,
     dailyBase: 3040,
-    majorBreakthroughBase: 5,
+    // Used by the final trial at 渡劫·圆满 (ascension on success).
+    majorBreakthroughBase: 20,
     attributeCap: 180,
     hpBase: 22000,
     qiBase: 15000,
     combatMult: 45,
     majorGrowth: STANDARD_GROWTH,
-    note: '雷劫、业火罡风、心魔劫；可请护法。',
-    isP1Verified: false,
-  },
-  {
-    id: 'true_immortal',
-    name: '真仙',
-    stages: STAGES_IMMORTAL,
-    stageFactors: FACTORS_IMMORTAL,
-    lifespanYears: 8000,
-    xpUnit: 191700000,
-    dailyBase: 6080,
-    majorBreakthroughBase: 4,
-    attributeCap: 200,
-    hpBase: 40000,
-    qiBase: 26000,
-    combatMult: 65,
-    majorGrowth: STANDARD_GROWTH,
-    note: '仙道法则；可飞升（此世终局）或留世继续玄仙→大罗。',
-    isP1Verified: false,
-  },
-  {
-    id: 'mystic_immortal',
-    name: '玄仙',
-    stages: STAGES_IMMORTAL,
-    stageFactors: FACTORS_IMMORTAL,
-    lifespanYears: 12000,
-    xpUnit: 541400000,
-    dailyBase: 12160,
-    majorBreakthroughBase: 3,
-    attributeCap: 240,
-    hpBase: 70000,
-    qiBase: 45000,
-    combatMult: 90,
-    majorGrowth: STANDARD_GROWTH,
-    note: '仙阶长线；留世路线。',
-    isP1Verified: false,
-  },
-  {
-    id: 'golden_immortal',
-    name: '金仙',
-    stages: STAGES_IMMORTAL,
-    stageFactors: FACTORS_IMMORTAL,
-    lifespanYears: 18000,
-    xpUnit: 2256000000,
-    dailyBase: 24320,
-    majorBreakthroughBase: 2.5,
-    attributeCap: 280,
-    hpBase: 110000,
-    qiBase: 75000,
-    combatMult: 125,
-    majorGrowth: STANDARD_GROWTH,
-    note: '仙阶长线。',
-    isP1Verified: false,
-  },
-  {
-    id: 'taiyi',
-    name: '太乙',
-    stages: STAGES_IMMORTAL,
-    stageFactors: FACTORS_IMMORTAL,
-    lifespanYears: 27000,
-    xpUnit: 6316000000,
-    dailyBase: 48640,
-    majorBreakthroughBase: 2,
-    attributeCap: 320,
-    hpBase: 170000,
-    qiBase: 120000,
-    combatMult: 170,
-    majorGrowth: STANDARD_GROWTH,
-    note: '仙阶长线。',
-    isP1Verified: false,
-  },
-  {
-    id: 'daluo',
-    name: '大罗',
-    stages: STAGES_IMMORTAL,
-    stageFactors: FACTORS_IMMORTAL,
-    lifespanYears: 40000,
-    xpUnit: 12000000000,
-    dailyBase: 97280,
-    majorBreakthroughBase: null,
-    attributeCap: 360,
-    hpBase: 250000,
-    qiBase: 180000,
-    combatMult: 230,
-    majorGrowth: STANDARD_GROWTH,
-    note: '合道、开辟道统、登临天门等终局内容。',
+    note: '最后一境；渡劫功成，此世终章。',
     isP1Verified: false,
   },
 ];

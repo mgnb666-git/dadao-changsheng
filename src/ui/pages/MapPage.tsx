@@ -97,7 +97,7 @@ function statusWord(status: string): string {
 
 /**
  * P2C 玄洲舆图：用户提供的无字水墨底图 + 原生 13 域标注 + 底部地点卡片。
- * - 7 个可玩域是纸牌按钮；6 个未开放域只有淡墨名字，不参与点击。
+ * - 7 个可玩域是加深墨字按钮（无框）；6 个未开放域只有淡墨名字，不参与点击。
  * - 地图按 9:16 完整呈现；卡片打开时自动上移聚焦选中域，关闭即回全图。
  * - 行路、跨域出发、同域步行与探索仍走原有 P2A 指令，逻辑不变。
  */
@@ -790,7 +790,7 @@ export function MapPage() {
           )}
         </div>
 
-        {!selection && <div className="map-hint">点选纸牌 · 展开地点详情</div>}
+        {!selection && <div className="map-hint">点选地名 · 展开地点详情</div>}
       </div>
 
       {selection && card && (

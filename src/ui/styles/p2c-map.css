@@ -165,7 +165,7 @@
 
 .map-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 /* ---------- Map canvas & art ---------- */
@@ -196,7 +196,7 @@
   box-shadow: inset 0 0 24px 8px rgba(247, 239, 222, 0.42);
 }
 
-/* ---------- 7 playable domain plaques ---------- */
+/* ---------- 7 playable domain names: ink text only, no boxes ---------- */
 .map-plaque {
   position: absolute;
   z-index: 12;
@@ -216,41 +216,44 @@
 
 .map-plaque-paper {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   writing-mode: vertical-rl;
   text-orientation: upright;
-  min-width: 27px;
-  padding: 9px 5px 7px;
-  border: 1px solid #ba9b66;
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(255, 252, 242, 0.97), rgba(247, 237, 215, 0.96));
-  color: #39372c;
-  font-size: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #2b3027;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.06em;
+  line-height: 1.06;
+  letter-spacing: 0.09em;
   white-space: nowrap;
-  box-shadow: 0 2px 4px rgba(89, 67, 37, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+  text-shadow:
+    0 0 3px rgba(251, 246, 234, 0.98),
+    0 0 7px rgba(251, 246, 234, 0.95),
+    0 0 11px rgba(251, 246, 234, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .map-plaque-paper::before {
   content: "";
   position: absolute;
-  top: -4px;
+  top: -5px;
   left: 50%;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
   border-radius: 50%;
   background: var(--cinnabar);
-  box-shadow: 0 0 0 2px rgba(250, 245, 232, 0.92);
+  box-shadow: 0 0 0 2px rgba(250, 245, 232, 0.95), 0 0 0 4px rgba(179, 77, 54, 0.18);
 }
 
 .map-plaque:hover .map-plaque-paper {
-  border-color: #a98750;
-  background: #fffdf6;
+  color: #8e3928;
 }
 
 .map-plaque:focus-visible {
@@ -260,14 +263,21 @@
 }
 
 .map-plaque.is-current .map-plaque-paper {
-  border-color: #a34a36;
-  box-shadow: 0 2px 5px rgba(123, 57, 40, 0.28), inset 0 0 0 2px rgba(255, 240, 226, 0.65);
+  color: #8e3928;
 }
 
 .map-plaque.is-selected .map-plaque-paper {
-  border-color: var(--cinnabar);
-  background: #fff6e8;
-  box-shadow: 0 2px 6px rgba(128, 64, 43, 0.28), inset 0 0 0 2px rgba(255, 235, 214, 0.74);
+  color: #8e3928;
+  text-shadow:
+    0 0 3px rgba(255, 247, 232, 0.98),
+    0 0 8px rgba(255, 244, 224, 0.95),
+    0 0 12px rgba(255, 240, 214, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.map-plaque.is-current .map-plaque-paper::before,
+.map-plaque.is-selected .map-plaque-paper::before {
+  box-shadow: 0 0 0 2px rgba(250, 245, 232, 0.95), 0 0 0 5px rgba(179, 77, 54, 0.32);
 }
 
 /* ---------- 6 unreleased domain names (text only, no interaction) ---------- */
@@ -284,8 +294,13 @@
   letter-spacing: 0.1em;
   white-space: nowrap;
   padding: 2px 0;
-  color: rgba(93, 88, 72, 0.82);
-  text-shadow: 0 0 4px rgba(247, 238, 219, 0.98), 0 0 8px rgba(247, 238, 219, 0.92), 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  color: rgba(60, 56, 45, 0.96);
+  text-shadow:
+    0 0 3px rgba(251, 246, 234, 0.98),
+    0 0 7px rgba(251, 246, 234, 0.94),
+    0 0 11px rgba(251, 246, 234, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.6);
   pointer-events: none;
   user-select: none;
 }
@@ -328,15 +343,21 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 6px;
-  border: 1px solid rgba(191, 159, 108, 0.62);
-  border-radius: 9px;
-  background: rgba(255, 250, 237, 0.96);
-  color: #685d49;
-  font-size: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #33372d;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  box-shadow: 0 1px 3px rgba(70, 53, 25, 0.14);
+  text-shadow:
+    0 0 3px rgba(251, 246, 234, 0.98),
+    0 0 7px rgba(251, 246, 234, 0.95),
+    0 0 10px rgba(251, 246, 234, 0.72);
 }
 
 .map-sub-pill i {
@@ -344,13 +365,12 @@
   height: 4px;
   border-radius: 50%;
   background: #9b6b49;
+  box-shadow: 0 0 0 1.5px rgba(251, 246, 234, 0.85);
 }
 
 .map-sub.is-current .map-sub-pill {
-  border-color: #b7523b;
-  background: #fff3e7;
   color: #8f3d2b;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .map-sub.is-current .map-sub-pill i {
@@ -358,12 +378,14 @@
 }
 
 .map-sub.is-selected .map-sub-pill {
-  border-color: #b7523b;
-  box-shadow: 0 0 0 2px rgba(179, 77, 54, 0.22), 0 1px 3px rgba(70, 53, 25, 0.14);
+  color: #8f3d2b;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .map-sub:hover .map-sub-pill {
-  background: #fffdf6;
+  color: #8e3928;
 }
 
 .map-sub:focus-visible {
@@ -958,11 +980,13 @@
     font-size: 11px;
   }
   .map-plaque-paper {
-    font-size: 13px;
-    padding: 8px 4px 6px;
+    font-size: 14px;
   }
   .map-locked {
-    font-size: 11px;
+    font-size: 11.5px;
+  }
+  .map-sub-pill {
+    font-size: 9.5px;
   }
   .map-hint {
     bottom: 6px;

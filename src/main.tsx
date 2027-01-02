@@ -8,6 +8,7 @@ import './ui/styles/light-theme.css';
 import './ui/styles/p2c-home.css';
 import './ui/styles/p2c-map.css';
 import './ui/styles/p2c-ending.css';
+import './ui/styles/p2c-title.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('缺少根节点 #root');

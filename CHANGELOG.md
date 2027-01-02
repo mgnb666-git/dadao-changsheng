@@ -10,11 +10,13 @@
 - **渡劫终局**：`渡劫·圆满` 成为最后试炼（基础 20%）；成功进入正向 `ascension` 结局「大道得成」，不推进至仙阶；失败存活可再试，弹窗/历史标题为「渡劫未成」；失败身亡仍走原三类失败终局；`EndingState.causeId` 增加 `ascension`；终局里程碑历史用 `milestone`。
 - **旧档兼容**：旧五仙阶存档在 `validateWorldState` 中折算为渡劫·圆满（checksum 仍先校验）；旧 P1 内容版本仍可读；`tests/unit/p2c.test.ts` 覆盖最后试炼与旧档折算。
 - **浅色主题**：新增 `light-theme.css`，全站切换为宣纸米白/墨绿/水青/朱砂；辅助文字整体收深以通过 WCAG AA；全部页面/弹窗继续严格不滚动；axe 在 home/map/npcs/worldlog 0 serious/critical。
-- **用户原创舆图**：`public/maps/xuanzhou-map.jpg`（1152×2048 无字底图）；重写 `MapPage` + `p2c-map.css`；13 域原生标注（7 域纸牌可点、6 域仅淡墨名字不可点）、16 子地点、8 条行路、底部地点卡、紧凑行路弹窗；地图 9:16 完整呈现，卡片打开时上移聚焦、关闭回全图；删除旧 `P2WorldMap.tsx` 与 `p2-map.css`。
+- **用户原创舆图**：`public/maps/xuanzhou-map.jpg`（1152×2048 无字底图）；重写 `MapPage` + `p2c-map.css`；13 域原生标注（7 域无框墨字可点、6 域仅淡墨名字不可点）、16 子地点、8 条行路、底部地点卡、紧凑行路弹窗；地图 9:16 完整呈现，卡片打开时上移聚焦、关闭回全图；删除旧 `P2WorldMap.tsx` 与 `p2-map.css`。
 - **洞府**：按新样张重写 `HomePage` + `P2HomeStrip` + `p2c-home.css`：HUD、修为/生命/灵力、六项属性、天下事条、2×2 今日行事（含近处看看）、两条近事、四入口；保留既有测试钩子。
 - **渡劫结算**：按新样张重写 `EndingScreen` + `p2c-ending.css`：双评价（生涯/道心）、六格总览、六项成就、三笔行迹、结语、三按钮；成功与失败终局共用；动态读取存档（含旧档降级）；新增 `ending-ascension.json` fixture 与 `p2c-ending.spec.ts`。
-- **验证**：typecheck 通过；unit **15 files / 154 tests**；P2A integration **9 files / 106 tests**；默认 E2E **32 passed / 2 skipped**；S7 实验 E2E 2 passed / 1 skipped；build 成功；生产 dist 子路径冒烟（地图图片 1152×2048、7 纸牌/6 淡墨名/3 子地点、ascension 结算、0 控制台/网络错误）通过。
+- **验证**：typecheck 通过；unit **15 files / 154 tests**；P2A integration **9 files / 106 tests**；默认 E2E **34 passed / 2 skipped**（含 2 项移动端热修）；S7 实验 E2E 2 passed / 1 skipped；build 成功；生产 dist 子路径冒烟（地图图片 1152×2048、7 可点地名/6 淡墨名/3 子地点、ascension 结算、0 控制台/网络错误）通过。
 - **文档/截图**：新增 docs/09，更新 README、gitignored PROJECT_STATE 与 docs/02/06/08 的当前口径；新增 `docs/screenshots/p2c-*.png`。
+- **重新部署（2027-01-02）**：临时导入工作流成功（15 秒，提交 `3425d8c`，自行清理 zip/工作流）；`Verify and deploy to GitHub Pages #4` verify/e2e/deploy 全部成功（2 分 32 秒）；线上验证浅色洞府、用户原创舆图、ascension 结算与 0 控制台错误，旧 `daodao-changsheng` 404。
+- **移动端热修（2027-01-02 第二轮）**：① 标题页在 ≤959px 宽改用紧凑一屏：`height: 100dvh`、缩小标题/间距/存档卡、360px 起操作按钮保持双列（仅 ≤330px 堆叠）、≤700px 高隐藏眉题/注释/页脚；带存档卡在 360×640、360×800、375×760、390×844、420×760、420×800 实测无缩放无滚动；② 舆图去掉 7 个可玩域名与 3 个子地点的底框/边框/阴影，改加深墨字 + 纸色光晕 + 朱砂点；未开放 6 域名字也加深并保留淡墨层级；提示改为「点选地名 · 展开地点详情」；7 个可点区域仍保持 44px；新增 `src/ui/styles/p2c-title.css` 与 `tests/e2e/p2c-hotfix.spec.ts`（2 tests）；默认 E2E 更新为 34 passed / 2 skipped。
 
 ## [2026-12-26] 公测 UI 改版：固定一屏不滚动 + 可点击玄洲七域舆图（APP_VERSION 0.2.0）
 
